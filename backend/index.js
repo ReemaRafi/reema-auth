@@ -1,0 +1,31 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
+import express from 'express';
+const app = express();
+
+const port = process.env.PORT ;
+
+import connectDB from './Config/db.js'
+
+import bodyParser from 'body-parser';
+
+import cors from 'cors' ;
+
+import authRouter from './Routes/authRouter.js'
+
+app.get('/' , (req , res) =>{
+    res.send('Authentication');
+})
+
+connectDB();
+
+app.use(bodyParser.json());
+
+app.use(cors());
+
+app.use('/api/auth' , authRouter)
+
+app.listen(port , ()=>{
+    console.log(`App is strting.... ${port}`)
+})
